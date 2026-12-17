@@ -1,0 +1,74 @@
+extends template
+
+block append variables
+  - title = 'Список самых известных картин'
+
+block nav
+  +createMenu(dictMenu, 'Список картин')
+
+block content
+  section.controls
+    details.controls__box(open)
+      summary
+        b График
+      form
+        p
+          b Значение по оси OX
+        p
+          input(type="radio" id="ox_1" name="ox" value="style" checked)
+          label(for="ox_1") Стиль
+          br
+          input(type="radio" id="ox_2" name="ox" value="country")
+          label(for="ox_2") Страна
+          br
+          input(type="radio" id="ox_3" name="ox" value="year")
+          label(for="ox_3") Год
+          br
+          input(type="radio" id="ox_4" name="ox" value="paint")
+          label(for="ox_4") Вид краски
+        p
+          b Значение по оси OY
+        p
+          input(type="checkbox" id="oy_1" name="oy" value="max_year")
+          label(for="oy_1") Максимальный год
+          br
+          input(type="checkbox" id="oy_2" name="oy" value="min_year")
+          label(for="oy_2") Минимальный год
+          br
+          input(type="checkbox" id="oy_3" name="oy" value="avg_year")
+          label(for="oy_3") Средний год
+        p
+          input.controls__btn(type="button" value="Построить")
+
+    details.controls__box(open)
+      summary
+        b Фильтр
+      form
+        p Название: 
+          input(type="text")
+        p Художник: 
+          input(type="text")
+        p Страна: 
+          input(type="text")
+        p Стиль: 
+          input(type="text")
+        p Краска: 
+          input(type="text")
+        p Год: от 
+          input(type="number" min="1400" max="2000")
+          |  до 
+          input(type="number" min="1400" max="2000")
+        p
+          input.controls__btn(type="button" value="Найти")
+
+    details.controls__box(open)
+      summary
+        b Сортировка
+      form
+        +createSortLevel(1, '1 уровень: ', sortOptions)
+        +createSortLevel(2, '2 уровень: ', sortOptions)
+        +createSortLevel(3, '3 уровень: ', sortOptions)
+        p
+          input.controls__btn(type="button" value="Сортировать")
+
+  +createTable(tableHeaders, paintingsTable)

@@ -1,0 +1,19 @@
+include ../components/mixin.pug
+include ../components/data.pug
+doctype html
+html(lang="ru")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title #{title}
+  body.page
+    header.header
+      span.header__logo Картины известных художников
+      block nav
+
+    main.main
+      block content
+
+    footer.footer#footer
+      p.footer__text Группа: Б9124-09.03.04(3)
+      p.footer__text Разработчик: Ложкина А.А.

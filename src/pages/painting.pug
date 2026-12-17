@@ -1,0 +1,21 @@
+extends template
+
+block append variables
+  - title = paintingInfo.title
+
+block nav
+  +createMenu(dictMenu, 'Мона Лиза')
+
+block content
+  article.painting
+    h1.painting__title= paintingInfo.title
+    .painting__top
+      img.painting__img(src=require("../images/" + paintingInfo.image) alt=paintingInfo.title)
+      div
+        h2 Основное
+        ul
+          each value, key in paintingInfo.specs
+            li #{key}: #{value}
+    .painting__text
+      each text in paintingInfo.paragraphs
+        p= text

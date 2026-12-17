@@ -1,0 +1,31 @@
+mixin createMenu(menu, active)
+  nav.nav
+    each value, key in menu
+      if active == key
+        a.nav__link.nav__link--active(href=value)= key
+      else
+        a.nav__link(href=value)= key
+
+mixin createSortLevel(num, labelText, options)
+  p
+    label(for="sort" + num)= labelText
+    select(id="sort" + num)
+      each text, val in options
+        option(value=val)= text
+    |  по 
+    input(type="radio" name="order" + num value="asc" checked)
+    |  возрастанию 
+    input(type="radio" name="order" + num value="desc")
+    |  убыванию
+
+mixin createTable(headers, rows)
+  table.paintings-table
+    thead
+      tr.paintings-table__row
+        each head in headers
+          th.paintings-tablecell.paintings-tablecell--head= head
+    tbody
+      each row in rows
+        tr.paintings-table__row
+          each val in row 
+            td.paintings-table__cell= val

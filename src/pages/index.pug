@@ -1,0 +1,53 @@
+extends template
+
+block nav
+  +createMenu(dictMenu, 'Главная')
+
+block content
+  section.gallery
+    each pict in listImages
+      a.gallery__item(class=pict.mod href=pict.link)
+        img.gallery__img(src=require("../images/" + pict.src) alt="Картина")
+
+  section.cards
+    article.card.card--plain-top
+      h3.card__title Мона Лиза, Италия
+      p.card__text «Мона Лиза» - одна из самых известных картин в мире. Её автор - Леонардо да Винчи. Картина написана в период с 1503 по 1519 год. Считается, что на полотне изображена Лиза Герардини.
+      a.card__link(href="painting.html") Подробнее&raquo;
+
+    article.card.card--blue.card--blue-top
+      img.card__img(src=require("../images/Night.jpg") alt="Звёздная ночь")
+      h3.card__title Звёздная ночь, Нидерланды
+      .card__body
+        p.card__text Знаменитая картина Винсента Ван Гога, написанная в 1889 году. На картине изображен вид из окна палаты, однако пейзаж дополнен воображаемой деревней.
+        a.card__btn(href="#") Подробнее&raquo;
+
+    article.card.card--peach
+      img.card__img(src=require("../images/TheScream.jpg") alt="Крик")
+      h3.card__title Крик, Норвегия
+      p.card__text «Крик» - картина норвежского художника Эдварда Мунка, созданная в 1893 году. Она является одним из самых узнаваемых произведений экспрессионизма.
+      a.card__btn(href="#") Подробнее&raquo;
+
+    article.card.card--peach.card--middle
+      h3.card__title Девушка с жемчужной сережкой, Нидерланды
+      p.card__text Картина нидерландского художника Яна Вермеера. Часто её называют «Северной Моной Лизой». Особое внимание привлекает крупная жемчужная серьга.
+      img.card__img(src=require("../images/Girl.jpg") alt="Девушка")
+      a.card__btn(href="#") Подробнее&raquo;
+
+    article.card.card--peach
+      img.card__img(src=require("../images/Val.jpg") alt="Девятый вал")
+      h3.card__title Девятый вал, Россия
+      p.card__text Самая знаменитая картина русского художника-мариниста Ивана Айвазовского. В основе сюжета - морская буря и потерпевшие кораблекрушение моряки.
+      a.card__btn(href="#") Подробнее&raquo;
+
+    article.card.card--blue.card--blue-bottom
+      h3.card__title Загадка шедевра
+      .card__body
+        p.card__text Особенностью картины является загадочная улыбка Моны Лизы, которая до сих пор вызывает споры. Леонардо использовал технику «сфумато» - мягкое смешение красок, что придает невероятную глубину.
+        a.card__btn(href="painting.html") Подробнее&raquo;
+      img.card__img(src=require("../images/MonaLisa.jpg") alt="Мона Лиза")
+
+    article.card.card--plain-bottom
+      h3.card__title Интересный факт
+      p.card__text В отличие от многих портретов того времени, Мона Лиза изображена на фоне фантастического пейзажа, а не в интерьере. Картина хранится в Лувре (Париж).
+      a.card__link(href="painting.html") Подробнее&raquo;

@@ -1,0 +1,281 @@
+$blue: #2d8cf0;
+$blue-bg: #bfe0fc;
+$peach-bg: #ffe0b2;
+$text: #333333;
+$gap: 16px;
+
+%btn {
+  display: inline-block;
+  padding: 6px 12px;
+  background: $blue;
+  color: #ffffff;
+  text-decoration: none;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+
+  &:hover {
+    background: #1a66b8;
+  }
+}
+
+@mixin card-bg($type) {
+  padding: $gap - 4px;
+  border-radius: 12px;
+
+  @if $type == 'blue' {
+    background: $blue-bg;
+  } @else if $type == 'peach' {
+    background: $peach-bg;
+  }
+}
+
+.page {
+  margin: 0;
+  color: $text;
+}
+
+.main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: $gap;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: $gap;
+  border-bottom: 1px solid #cccccc;
+
+  &__logo {
+    display: inline;
+    font-weight: bold;
+    color: $blue;
+  }
+}
+
+.nav {
+  &__link {
+    display: inline-block;
+    padding: 8px 12px;
+    color: $blue;
+    text-decoration: none;
+    border-radius: 5px;
+
+    &:hover,
+    &--active {
+      background: $blue;
+      color: #fff;
+    }
+  }
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 110px);
+  gap: 4px;
+  margin-bottom: $gap;
+
+  &__item {
+    display: block;
+    overflow: hidden;
+
+    &--big {
+      grid-column: 1 / 2;
+      grid-row: 1 / 4;
+    }
+
+    &--wide {
+      grid-column: 2 / 4;
+      grid-row: 1 / 2;
+    }
+  }
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $gap;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  &--plain-top {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+  }
+
+  &--blue-top {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+  }
+
+  &--peach {
+    @include card-bg('peach');
+    grid-row: 2 / 3;
+    gap: 10px;
+  }
+
+  &--middle {
+    .card__btn {
+      align-self: flex-end;
+    }
+  }
+
+  &--blue-bottom {
+    grid-column: 2 / 3;
+    grid-row: 3 / 4;
+  }
+
+  &--plain-bottom {
+    grid-column: 3 / 4;
+    grid-row: 3 / 4;
+  }
+
+  &--blue {
+    @include card-bg('blue');
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+
+  &__title {
+    margin: 0 0 8px 0;
+    text-align: center;
+  }
+
+  &__text {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+  }
+
+  &__btn {
+    $btn-gap: 4px;
+    @extend %btn;
+    align-self: flex-start;
+    margin-top: $btn-gap;
+  }
+
+  &__link {
+    align-self: flex-end;
+    color: $text;
+  }
+}
+
+.painting {
+  &__title {
+    text-align: center;
+  }
+
+  &__top {
+    display: flex;
+    gap: $gap * 2;
+    margin-bottom: $gap;
+  }
+
+  &__img {
+    width: 280px;
+    max-width: 100%;
+  }
+
+  &__text {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $gap;
+  }
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $gap;
+  margin-bottom: $gap;
+
+  &__box {
+    border: 1px solid #cccccc;
+    padding: 10px;
+  }
+
+  &__btn {
+    @extend %btn;
+  }
+}
+
+.paintings-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  &__cell {
+    border: 1px solid #cccccc;
+    padding: 6px;
+
+    &--head {
+      background: $blue;
+      color: #ffffff;
+    }
+  }
+
+  &__row:hover {
+    background: #eef6ff;
+  }
+}
+
+.footer {
+  margin-top: $gap * 2;
+  padding: $gap;
+  background: $text;
+  color: #ffffff;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .header,
+  .painting__top {
+    flex-direction: column;
+  }
+
+  .gallery,
+  .cards,
+  .painting__text,
+  .controls {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .gallery__item--big,
+  .gallery__item--wide,
+  .card {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .card--blue {
+    grid-template-columns: 1fr;
+  }
+}
